@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+coverage/
+*.log
+.docs-site/cache
+docs-site/node_modules/
+docs-site/build/
+docs-site/.docusaurus/

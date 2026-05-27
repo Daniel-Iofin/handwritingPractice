@@ -1,0 +1,33 @@
+/* Bundled handwriting faces (source zips: tangerine.zip, milton-one.zip at repo root) */
+
+@font-face {
+  font-family: "Tangerine";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/tangerine/Tangerine_Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Tangerine";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/tangerine/Tangerine_Bold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Milton One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/milton-one/Milton_One.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Milton One";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/milton-one/Milton_One_Bold.otf") format("opentype");
+}

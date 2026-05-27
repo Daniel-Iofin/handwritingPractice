@@ -1,0 +1,308 @@
+.sheet-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2.5rem;
+}
+
+.sheet-toolbar {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.sheet-toolbar__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: flex-end;
+}
+
+.sheet-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 140px;
+}
+
+.sheet-field--grow {
+  flex: 1 1 320px;
+  min-width: 240px;
+}
+
+.sheet-field-label,
+.sheet-field > label.sheet-field-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.sheet-field input[type="text"],
+.sheet-field select,
+.sheet-field textarea {
+  font: inherit;
+  padding: 0.45rem 0.55rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+}
+
+.sheet-field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.sheet-field input[type="range"] {
+  width: 180px;
+}
+
+.sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.sheet-actions button {
+  cursor: pointer;
+  border: none;
+  border-radius: 9px;
+  padding: 0.55rem 0.9rem;
+  font-weight: 600;
+  background: #2563eb;
+  color: #fff;
+}
+
+.sheet-actions button.secondary {
+  background: #0f172a;
+}
+
+.sheet-actions button.ghost {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.sheet-preview-wrap {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  padding: 0.75rem;
+}
+
+.sheet-hint {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.sheet-toolbar__gallery-wrap {
+  grid-column: 1 / -1;
+  padding-top: 0.35rem;
+  border-top: 1px dashed #e2e8f0;
+}
+
+/* Visual font picker: same pangram rendered once per handwriting family */
+.font-style-gallery {
+  padding: 0.15rem 0 0;
+}
+
+.font-style-gallery__intro {
+  margin: 0 0 0.65rem;
+  font-size: 0.8125rem;
+  color: #64748b;
+}
+
+.font-style-gallery__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+  max-height: min(62vh, 520px);
+  overflow: auto;
+  padding-inline-end: 0.25rem;
+}
+
+.font-style-gallery__pick {
+  width: 100%;
+  display: grid;
+  gap: 0.25rem;
+  text-align: left;
+  cursor: pointer;
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #fafbfc;
+  font-family: inherit;
+}
+
+.font-style-gallery__pick:hover {
+  border-color: #93c5fd;
+  background: #f8fafc;
+}
+
+.font-style-gallery__pick--current {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+  background: #eff6ff;
+}
+
+.font-style-gallery__pick:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.font-style-gallery__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.font-style-gallery__sentence {
+  line-height: 1.2;
+  color: #0f172a;
+  overflow-wrap: anywhere;
+}
+
+/* Worksheet typography + ruling */
+.worksheet-sheet {
+  --sheet-font: "'Caveat', cursive";
+  --sheet-font-size: 32px;
+  --sheet-row: 56px;
+  --sheet-row-top-pad: 0px;
+  --sheet-row-bottom-pad: 4px;
+
+  /*
+    Three-line primary-style ruling:
+      headline  — solid sky blue (top of ascenders)
+      midline   — dashed slate gray (top of x-height)
+      baseline  — solid rose red (where letters sit)
+    Descenders extend into the gap below the baseline, exactly like real
+    Zaner-Bloser / D'Nealian primary handwriting paper.
+   */
+  --sheet-guide-head: rgba(96, 165, 250, 0.95);
+  --sheet-guide-mid: rgba(100, 116, 139, 0.78);
+  --sheet-guide-base: rgba(244, 63, 94, 0.95);
+  --sheet-guide-head-weight: 1px;
+  --sheet-guide-mid-weight: 1px;
+  --sheet-guide-base-weight: 1.5px;
+
+  max-width: 820px;
+  margin: 0 auto;
+  color: #0f172a;
+}
+
+.worksheet-sheet__header {
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.worksheet-sheet__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.worksheet-sheet__muted {
+  font-size: 0.9rem;
+  color: #475569;
+  margin-top: 0.2rem;
+}
+
+.worksheet-sheet__rows {
+  display: grid;
+  gap: 0;
+}
+
+.worksheet-sheet__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*
+  Each row leaves a sliver of padding above (for over-tall cursive
+  flourishes) and below (for descenders) so the SVG overflow stays
+  visible without clipping next-row guidelines.
+ */
+.worksheet-sheet__ruled-wrap {
+  position: relative;
+  break-inside: avoid;
+  padding-top: var(--sheet-row-top-pad);
+  padding-bottom: var(--sheet-row-bottom-pad);
+}
+
+.worksheet-sheet__row-svg {
+  display: block;
+  width: 100%;
+  height: var(--sheet-row);
+  overflow: visible;
+}
+
+.worksheet-sheet__guide {
+  fill: none;
+  stroke-linecap: butt;
+  shape-rendering: crispEdges;
+}
+
+.worksheet-sheet__guide--head {
+  stroke: var(--sheet-guide-head);
+  stroke-width: var(--sheet-guide-head-weight);
+}
+
+.worksheet-sheet__guide--mid {
+  stroke: var(--sheet-guide-mid);
+  stroke-width: var(--sheet-guide-mid-weight);
+  stroke-dasharray: 6 4;
+}
+
+.worksheet-sheet__guide--base {
+  stroke: var(--sheet-guide-base);
+  stroke-width: var(--sheet-guide-base-weight);
+}
+
+.worksheet-sheet__row-svg--blank .worksheet-sheet__guide {
+  opacity: 0.7;
+}
+
+.worksheet-sheet__text--trace {
+  font-family: var(--sheet-font);
+  font-size: var(--sheet-font-size);
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .sheet-print-hide {
+    display: none !important;
+  }
+
+  .sheet-shell {
+    max-width: none;
+    padding: 0;
+  }
+
+  .sheet-preview-wrap {
+    border: none;
+    padding: 0;
+  }
+
+  .worksheet-sheet__row-svg,
+  .worksheet-sheet__guide,
+  .worksheet-sheet__text--trace {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
